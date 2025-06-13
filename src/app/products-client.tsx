@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import { QueryClient, useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { ProductFilters, ProductSort, ProductsResponse } from '@/types/product';
 import VirtualProductList from '@/components/VirtualProductList';
 import FilterSort from '@/components/FilterSort';
@@ -12,8 +12,8 @@ interface ProductsClientProps {
   initialBrands: string[];
 }
 
-// Utility function for debouncing
-function debounce<T extends (...args: any[]) => any>(
+// Utility function for debouncing with proper types
+function debounce<T extends (...args: Parameters<T>) => ReturnType<T>>(
   func: T,
   wait: number
 ): (...args: Parameters<T>) => void {

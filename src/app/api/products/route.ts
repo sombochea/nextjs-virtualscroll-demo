@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
     const offset = (page - 1) * limit;
 
     // Apply filters
-    let filteredProducts = MOCK_PRODUCTS.filter(product => {
+    const filteredProducts = MOCK_PRODUCTS.filter(product => {
       if (category && product.category !== category) return false;
       if (brand && product.brand !== brand) return false;
       if (minPrice && product.price < parseFloat(minPrice)) return false;

@@ -1,4 +1,4 @@
-import { Product, ProductsResponse, ProductFilters, ProductSort } from '@/types/product';
+import { ProductsResponse, ProductFilters, ProductSort } from '@/types/product';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api';
 

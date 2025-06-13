@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useEffect, useCallback } from 'react';
-import { useVirtualizer } from '@tanstack/react-virtual';
+import { useVirtualizer, VirtualItem } from '@tanstack/react-virtual';
 import { useInfiniteProducts } from '@/hooks/useInfiniteProducts';
 import { ProductFilters, ProductSort, Product } from '@/types/product';
 import ProductCard from './ProductCard';
@@ -96,7 +96,7 @@ const VirtualProductList: React.FC<VirtualProductListProps> = ({
     virtualizer.getVirtualItems(),
   ]);
 
-  const renderRow = useCallback((virtualItem: any) => {
+  const renderRow = useCallback((virtualItem: VirtualItem) => {
     const { index, size, start } = virtualItem;
     const rowProducts = rows[index];
 
@@ -128,12 +128,12 @@ const VirtualProductList: React.FC<VirtualProductListProps> = ({
           left: 0,
           width: '100%',
           height: `${size}px`,
-          transform: `translateY(${start*1.3}px)`,
+          transform: `translateY(${start * 1.3}px)`,
         }}
         className="px-2 py-1"
       >
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 md:gap-3">
-          {rowProducts.map((product) => (
+          {rowProducts.map((product: Product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
