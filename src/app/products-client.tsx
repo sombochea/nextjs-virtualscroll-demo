@@ -14,8 +14,8 @@ interface ProductsClientProps {
 }
 
 // Define sort field enum for type safety
-const sortFields = ['name', 'price', 'rating'] as const;
-const sortOrders = ['asc', 'desc'] as const;
+const sortFields = ['name', 'price', 'rating'] as string[];
+const sortOrders = ['asc', 'desc'] as string[];
 
 // Utility function for debouncing with proper types
 function debounce<T extends (...args: Parameters<T>) => ReturnType<T>>(
@@ -67,8 +67,8 @@ const ProductsClient: React.FC<ProductsClientProps> = ({
   }), [urlState]);
 
   const sort = useMemo((): ProductSort => ({
-    field: urlState.sortField,
-    order: urlState.sortOrder,
+    field: urlState.sortField as ProductSort['field'],
+    order: urlState.sortOrder as ProductSort['order'],
   }), [urlState.sortField, urlState.sortOrder]);
 
   // Pre-populate the query cache with initial data only if we have products

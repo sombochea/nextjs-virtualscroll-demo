@@ -25,7 +25,7 @@ export default async function ProductsPage() {
       total: 0,
       page: 1,
       limit: 50,
-      totalPages: 0
+      hasMore: false,
     };
   }
 
