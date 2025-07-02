@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { Providers } from './providers';
 import './globals.css';
+import { NuqsAdapter } from 'nuqs/adapters/next';
 
 export const metadata: Metadata = {
   title: 'E-commerce Virtual Scroll',
@@ -18,7 +19,11 @@ export default function RootLayout({
     <html lang="en">
       <body className="antialiased">
         <Providers>
-          {children}
+          <NuqsAdapter>
+            <Suspense fallback={<div>Loading...</div>}>
+              {children}
+            </Suspense>
+          </NuqsAdapter>
         </Providers>
       </body>
     </html>

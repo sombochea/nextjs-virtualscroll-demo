@@ -6,6 +6,7 @@ interface FilterSortProps {
   sort: ProductSort;
   onFiltersChange: (filters: ProductFilters) => void;
   onSortChange: (sort: ProductSort) => void;
+  onClearFilters: () => void;
   categories: string[];
   brands: string[];
 }
@@ -15,16 +16,34 @@ const FilterSort = memo(({
   sort,
   onFiltersChange,
   onSortChange,
+  onClearFilters,
   categories,
   brands
 }: FilterSortProps) => {
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
+  // Check if any filters are active
+  const hasActiveFilters = !!(
+    filters.search ||
+    filters.category ||
+    filters.brand ||
+    filters.minPrice ||
+    filters.maxPrice ||
+    filters.inStock
+  );
+
   return (
     <div className="bg-white rounded-lg shadow-sm border mb-4 md:mb-6">
       {/* Mobile Filter Toggle */}
       <div className="flex items-center justify-between p-4 md:hidden border-b">
-        <h3 className="font-medium text-gray-900">Filters & Sort</h3>
+        <div className="flex items-center gap-2">
+          <h3 className="font-medium text-gray-900">Filters & Sort</h3>
+          {hasActiveFilters && (
+            <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">
+              Active
+            </span>
+          )}
+        </div>
         <button
           onClick={() => setIsFiltersOpen(!isFiltersOpen)}
           className="flex items-center text-blue-600 text-sm font-medium"
@@ -45,6 +64,26 @@ const FilterSort = memo(({
 
       {/* Filters Content */}
       <div className={`${isFiltersOpen ? 'block' : 'hidden'} md:block p-4`}>
+        {/* Header with Clear Filters */}
+        <div className="hidden md:flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <h3 className="font-medium text-gray-900">Filters & Sort</h3>
+            {hasActiveFilters && (
+              <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">
+                Active
+              </span>
+            )}
+          </div>
+          {hasActiveFilters && (
+            <button
+              onClick={onClearFilters}
+              className="text-sm text-gray-600 hover:text-gray-800 underline"
+            >
+              Clear All
+            </button>
+          )}
+        </div>
+
         {/* Search and Sort - Always visible */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
           {/* Search */}
@@ -171,6 +210,18 @@ const FilterSort = memo(({
               />
             </div>
           </div>
+
+          {/* Mobile Clear Filters Button */}
+          {hasActiveFilters && (
+            <div className="mt-4 md:hidden">
+              <button
+                onClick={onClearFilters}
+                className="w-full px-4 py-2 text-sm text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+              >
+                Clear All Filters
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -5,12 +5,29 @@ import ProductsClient from './products-client';
 
 // Server Component for initial data fetching
 export default async function ProductsPage() {
-  // Fetch initial data on the server
-  const initialData = await fetchProducts(1, 50);
-  
-  // Extract unique categories and brands for filters
-  const categories = [...new Set(initialData.products.map(p => p.category))];
-  const brands = [...new Set(initialData.products.map(p => p.brand))];
+  let initialData;
+  let categories: string[] = [];
+  let brands: string[] = [];
+
+  try {
+    // Fetch initial data on the server
+    initialData = await fetchProducts(1, 50);
+    
+    // Extract unique categories and brands for filters
+    categories = [...new Set(initialData.products.map(p => p.category))];
+    brands = [...new Set(initialData.products.map(p => p.brand))];
+  } catch (error) {
+    console.warn('Failed to fetch initial data during build:', error);
+    
+    // Fallback data for build time
+    initialData = {
+      products: [],
+      total: 0,
+      page: 1,
+      limit: 50,
+      totalPages: 0
+    };
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
